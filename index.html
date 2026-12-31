@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#080b0c" />
+  <title>DEADLINE // Sublevel 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="scene"></canvas>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">D</span><span>DEADLINE<span class="brand-sub">FACILITY 09</span></span></div>
+      <div class="status-pill"><i></i><span>CONNECTION STABLE</span></div>
+      <button class="icon-btn" id="audio-toggle" title="Toggle ambience">♫ <span>AUDIO</span></button>
+    </header>
+
+    <section class="hud">
+      <div class="floor-card panel">
+        <div class="eyebrow"><span class="live-dot"></span> CURRENT DESCENT</div>
+        <div class="floor-line"><span class="floor-label">LEVEL</span><strong id="floor-number">01</strong><span class="floor-total">/ 30</span></div>
+        <div class="floor-progress"><span id="progress-fill"></span></div>
+      </div>
+      <div class="quota-card panel">
+        <div class="eyebrow">EXTRACTION QUOTA <span class="quota-icon">↗</span></div>
+        <div class="quota-numbers"><strong id="loot-value">$000</strong><span class="quota-divider">/</span><span id="quota-value">$300</span></div>
+        <div class="quota-track"><span id="quota-fill"></span></div>
+        <div class="quota-foot"><span>SECURED IN LIFT</span><span id="loot-count">0 ITEMS</span></div>
+      </div>
+      <div class="crew-card panel">
+        <div class="eyebrow">YOUR CREW <span class="crew-count">01 / 08</span></div>
+        <div class="crew-identity"><div class="avatar">R</div><div><strong>ROOK</strong><span id="class-name">UNASSIGNED</span></div><b class="ready-tag">ALIVE</b></div>
+        <div class="health-row"><span>VITALS</span><div class="health-track"><i id="health-fill"></i></div><strong id="health-label">100</strong></div>
+      </div>
+    </section>
+
+    <div class="objective panel"><div class="objective-icon">◉</div><div><span class="eyebrow">CURRENT OBJECTIVE</span><strong id="objective-text">Reach the elevator</strong><span id="objective-sub">Find salvage. Trust no one.</span></div><span class="objective-arrow">↗</span></div>
+
+    <div class="crosshair"><span></span><i></i></div>
+    <div id="interaction" class="interaction"><span class="keycap">E</span><span id="interaction-text">INTERACT</span></div>
+    <div id="toast" class="toast"></div>
+    <div class="warning-banner" id="warning"><span>⚠</span><strong>PROXIMITY ALERT</strong><span>Something is close. Keep your eyes open.</span></div>
+
+    <aside class="bottom-left panel status-panel">
+      <div class="eyebrow">FIELD STATUS</div>
+      <div class="field-row"><span>LOAD CARRIED</span><strong id="weight-label">0.0 <small>LB</small></strong></div>
+      <div class="field-row"><span>DEPARTURE WINDOW</span><strong id="timer-label">--:--</strong></div>
+      <div class="field-row"><span>SCRAP CREDITS</span><strong class="credits">◈ <span id="credits-label">0</span></strong></div>
+    </aside>
+    <div class="bottom-center"><div class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><i></i><kbd>E</kbd><span>INTERACT</span><i></i><kbd>SHIFT</kbd><span>SPRINT</span></div></div>
+    <aside class="equipment panel"><div class="eyebrow">QUICK GEAR</div><div class="gear-row"><div class="gear-slot"><span class="gear-key">1</span><span class="gear-icon flare-icon">✳</span><span class="gear-name">FLARE</span><small id="flare-count">0</small></div><div class="gear-slot"><span class="gear-key">2</span><span class="gear-icon med-icon">✚</span><span class="gear-name">MEDKIT</span><small id="med-count">0</small></div><div class="gear-slot"><span class="gear-key">3</span><span class="gear-icon photo-icon">▣</span><span class="gear-name">POLAROID</span><small id="photo-count">0</small></div></div></aside>
+    <div class="danger-vignette" id="danger-vignette"></div>
+
+    <div class="overlay" id="start-overlay">
+      <div class="intro-card">
+        <div class="intro-kicker"><span>EMPLOYEE ORIENTATION</span><span>FILE 09—A</span></div>
+        <div class="intro-title"><span>THE DEEP</span><strong>DOESN'T<br>LET GO.</strong></div>
+        <p>Salvage the abandoned facility. Make quota. Get back to the lift.<br><b>And if someone sounds like your friend—make sure they are.</b></p>
+        <div class="intro-meta"><div><span>DEPTH</span><strong>30 LEVELS</strong></div><div><span>THREAT</span><strong class="threat-high">UNCONFIRMED</strong></div><div><span>CONTRACT</span><strong>SOLO / CO-OP</strong></div></div>
+        <button id="start-button" class="primary-button">BEGIN DESCENT <span>→</span></button>
+        <div class="intro-foot"><span>WASD MOVE</span><span>SHIFT SPRINT</span><span>E INTERACT</span></div>
+      </div>
+      <div class="overlay-aside"><span>09</span><i></i><span>BELOW GROUND</span></div>
+    </div>
+
+    <div class="modal hidden" id="shop-modal"><div class="shop-card"><div class="shop-head"><div><span class="eyebrow">BETWEEN DESCENTS / PERSONNEL & SUPPLY</span><h2>Make it count.</h2></div><button class="close-btn" id="shop-close">×</button></div><p class="shop-intro">The lift is holding. Spend your salvage credits before the next level.</p><div class="shop-balance">AVAILABLE CREDITS <strong>◈ <span id="shop-credits">0</span></strong></div><div class="shop-grid">
+        <button class="shop-item" data-buy="flare"><span class="shop-item-icon flare-icon">✳</span><span><b>Signal flare</b><small>Repels a revealed threat</small></span><strong>◈ 40</strong></button>
+        <button class="shop-item" data-buy="medkit"><span class="shop-item-icon med-icon">✚</span><span><b>Field medkit</b><small>Restore 100 vitality</small></span><strong>◈ 50</strong></button>
+        <button class="shop-item" data-buy="polaroid"><span class="shop-item-icon photo-icon">▣</span><span><b>Polaroid camera</b><small>Expose the mimic's identity</small></span><strong>◈ 100</strong></button>
+        <button class="shop-item class-shop" data-buy="class"><span class="shop-item-icon class-icon">✧</span><span><b>Class roulette</b><small>Roll a passive specialty</small></span><strong>◈ 75</strong></button>
+      </div><div class="shop-footer"><span>ITEMS CARRY BETWEEN FLOORS</span><button class="primary-button" id="next-floor-button">DESCEND TO NEXT LEVEL <span>→</span></button></div></div></div>
+    <div class="modal hidden" id="death-modal"><div class="death-card"><span class="eyebrow">EMPLOYEE STATUS / TERMINATED</span><h2>NO ONE<br>IS COMING.</h2><p>The facility has claimed another name.</p><button class="primary-button" id="restart-button">RESTART CONTRACT <span>↻</span></button></div></div>
+    <div class="modal hidden" id="win-modal"><div class="death-card"><span class="eyebrow">CONTRACT COMPLETE</span><h2>YOU MADE<br>IT OUT.</h2><p>Thirty levels below. One name left on the roster.</p><button class="primary-button" id="win-restart">NEW CONTRACT <span>↻</span></button></div></div>
+    <div class="mobile-controls"><button id="mobile-use">USE</button><button id="mobile-sprint">RUN</button><div class="mobile-pad"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
